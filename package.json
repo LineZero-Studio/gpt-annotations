@@ -1,0 +1,24 @@
+{
+  "name": "chatgpt-compress",
+  "private": true,
+  "version": "0.0.0",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev:extension": "pnpm --filter @chatgpt-compress/extension dev",
+    "dev:api": "pnpm --filter @chatgpt-compress/api dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r --if-present test",
+    "test:e2e": "pnpm --filter @chatgpt-compress/extension test:e2e",
+    "lint": "pnpm -r --if-present lint",
+    "typecheck": "pnpm -r --if-present typecheck && tsc -p human/tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^4.1.6"
+  }
+}

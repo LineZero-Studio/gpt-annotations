@@ -1,0 +1,152 @@
+/* Options page chrome. */
+
+:root {
+  color-scheme: light dark;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.options {
+  max-width: 640px;
+  margin: 32px auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.options h1 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.options h2 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  color: rgba(0, 0, 0, 0.75);
+}
+
+@media (prefers-color-scheme: dark) {
+  .options h2 {
+    color: rgba(255, 255, 255, 0.75);
+  }
+}
+
+.options__section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.options__key-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.options__key-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+  font: inherit;
+}
+
+.options__key-row button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: rgba(0, 0, 0, 0.03);
+  cursor: pointer;
+  font: inherit;
+}
+
+.options__key-row button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.options__danger {
+  color: #b91c1c;
+}
+
+.options__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.options__badge--ok {
+  background: rgba(34, 197, 94, 0.15);
+  color: #15803d;
+}
+
+.options__hint {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  .options__hint {
+    color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+.options__warning {
+  margin: 0;
+  font-size: 12px;
+  color: #b45309;
+}
+
+.options__checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.options select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  font: inherit;
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.options__status {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.options__radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.options__radio {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.options__radio input[type="radio"] {
+  margin-top: 2px;
+  flex-shrink: 0;
+}

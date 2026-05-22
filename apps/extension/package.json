@@ -1,0 +1,31 @@
+{
+  "name": "@chatgpt-compress/extension",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "compile": "wxt prepare && tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "echo 'extension e2e not yet wired (epic 08)' && exit 0",
+    "typecheck": "wxt prepare && tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.96.0",
+    "@chatgpt-compress/api-contract": "workspace:*",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "wxt": "^0.20.26"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/chrome": "^0.1.42",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@wxt-dev/module-react": "^1.2.2",
+    "happy-dom": "^20.9.0",
+    "vitest": "^4.1.6"
+  }
+}

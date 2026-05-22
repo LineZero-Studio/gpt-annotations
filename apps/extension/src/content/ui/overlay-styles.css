@@ -1,0 +1,142 @@
+/*
+ * Overlay UI styles (bubble, pins). Layered inside the shadow root in
+ * addition to human/theme.css.
+ */
+
+.compress-bubble {
+  pointer-events: auto;
+  background: var(--compress-bubble-bg);
+  color: var(--compress-bubble-fg);
+  border: 1px solid var(--compress-bubble-border);
+  border-radius: var(--compress-bubble-radius);
+  box-shadow: var(--compress-bubble-shadow);
+  font-size: var(--compress-bubble-font-size);
+  line-height: var(--compress-bubble-line-height);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: compress-bubble-in var(--compress-motion-bubble-in) both;
+}
+
+@keyframes compress-bubble-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.compress-bubble__text,
+.compress-bubble__error {
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.compress-bubble__placeholder {
+  color: rgba(0, 0, 0, 0.5);
+  font-style: italic;
+}
+
+@media (prefers-color-scheme: dark) {
+  .compress-bubble__placeholder {
+    color: rgba(255, 255, 255, 0.55);
+  }
+}
+
+.compress-bubble__cursor {
+  display: inline-block;
+  margin-left: 2px;
+  opacity: 0.6;
+  animation: compress-cursor 0.9s steps(2, end) infinite;
+}
+
+@keyframes compress-cursor {
+  to { opacity: 0; }
+}
+
+.compress-bubble__error strong {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.compress-bubble__error p {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+@media (prefers-color-scheme: dark) {
+  .compress-bubble__error p {
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+.compress-bubble__actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.compress-bubble__actions button {
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: rgba(0, 0, 0, 0.03);
+  color: inherit;
+  cursor: pointer;
+}
+
+.compress-bubble__actions button:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  .compress-bubble__actions button {
+    border-color: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .compress-bubble__actions button:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.compress-bubble__danger {
+  color: #b91c1c;
+}
+
+@media (prefers-color-scheme: dark) {
+  .compress-bubble__danger {
+    color: #fca5a5;
+  }
+}
+
+/* Pin layer (story 06-05) */
+
+.compress-pin {
+  pointer-events: auto;
+  position: fixed;
+  width: var(--compress-pin-size, 18px);
+  height: var(--compress-pin-size, 18px);
+  background: var(--compress-pin-bg);
+  color: var(--compress-pin-fg);
+  border: 1.5px solid var(--compress-pin-border);
+  border-radius: 50%;
+  box-shadow: var(--compress-pin-shadow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: grab;
+  user-select: none;
+}
+
+.compress-pin:hover {
+  background: var(--compress-pin-bg-hover);
+}
+
+.compress-pin--dragging {
+  cursor: grabbing;
+}

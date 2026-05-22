@@ -1,0 +1,51 @@
+/*
+ * Theme variables for the Shadow DOM overlay. These are loaded inside the
+ * overlay root, isolated from chatgpt.com's CSS. Edit freely.
+ */
+
+:host {
+  /* Z-index ceiling: stay above ChatGPT's own UI without hitting MAX_INT. */
+  --compress-overlay-z: 2147483600;
+
+  /* Pin appearance. */
+  --compress-pin-bg: #5570e6;
+  --compress-pin-bg-hover: #6a83ef;
+  --compress-pin-fg: #ffffff;
+  --compress-pin-border: rgba(255, 255, 255, 0.85);
+  --compress-pin-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+
+  /* Highlight appearance (subregion outline while Alt is held). */
+  --compress-highlight-border: rgba(85, 112, 230, 0.9);
+  --compress-highlight-fill: rgba(85, 112, 230, 0.12);
+  --compress-highlight-radius: 4px;
+  --compress-highlight-border-width: 2px;
+
+  /* Bubble appearance. */
+  --compress-bubble-bg: #ffffff;
+  --compress-bubble-fg: #18181b;
+  --compress-bubble-border: rgba(0, 0, 0, 0.08);
+  --compress-bubble-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+  --compress-bubble-radius: 10px;
+  --compress-bubble-font-size: 14px;
+  --compress-bubble-line-height: 1.45;
+
+  /* Motion. */
+  --compress-motion-bubble-in: 140ms ease-out;
+  --compress-motion-bubble-out: 100ms ease-in;
+  --compress-motion-highlight: 60ms linear;
+
+  /* Sidebar / side-panel chrome (defaults; side panel may override). */
+  --compress-banner-bg: #fff8dc;
+  --compress-banner-fg: #4a3e00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :host {
+    --compress-bubble-bg: #1c1c1e;
+    --compress-bubble-fg: #f4f4f5;
+    --compress-bubble-border: rgba(255, 255, 255, 0.08);
+    --compress-bubble-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    --compress-banner-bg: #2a2718;
+    --compress-banner-fg: #e6dba6;
+  }
+}
